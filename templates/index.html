@@ -1,0 +1,363 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ResumeIQ</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+
+<style>
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:'Poppins',sans-serif;
+}
+
+html{
+scroll-behavior:smooth;
+}
+
+body{
+background:
+radial-gradient(circle at top left,#1e3a8a 0%,#0b1220 35%,#020617 100%);
+color:white;
+min-height:100vh;
+overflow-x:hidden;
+}
+
+nav{
+display:flex;
+justify-content:flex-start;
+align-items:center;
+padding:30px 80px;
+}
+
+.logo{
+font-size:34px;
+font-weight:800;
+background:linear-gradient(90deg,#60a5fa,#38bdf8,#818cf8);
+-webkit-background-clip:text;
+color:transparent;
+}
+
+.hero{
+max-width:1200px;
+margin:auto;
+padding:90px 40px;
+display:flex;
+justify-content:space-between;
+align-items:center;
+gap:60px;
+}
+
+.hero-left{
+flex:1;
+}
+
+.hero-left h1{
+font-size:72px;
+line-height:1.1;
+font-weight:800;
+}
+
+.hero-left span{
+background:linear-gradient(90deg,#60a5fa,#38bdf8,#818cf8);
+-webkit-background-clip:text;
+color:transparent;
+}
+
+.hero-left p{
+margin-top:25px;
+font-size:22px;
+color:#94a3b8;
+line-height:1.7;
+max-width:650px;
+}
+
+.hero-btn{
+margin-top:35px;
+padding:18px 35px;
+font-size:18px;
+border:none;
+border-radius:15px;
+background:linear-gradient(135deg,#2563eb,#38bdf8);
+color:white;
+cursor:pointer;
+transition:.3s;
+}
+
+.hero-btn:hover{
+transform:translateY(-4px);
+box-shadow:0 0 30px rgba(56,189,248,.4);
+}
+
+.preview-card{
+width:430px;
+background:rgba(255,255,255,.05);
+backdrop-filter:blur(18px);
+border:1px solid rgba(255,255,255,.08);
+padding:35px;
+border-radius:24px;
+box-shadow:0 10px 40px rgba(0,0,0,.4);
+position:relative;
+overflow:hidden;
+}
+
+.preview-card::before{
+content:"";
+position:absolute;
+width:250px;
+height:250px;
+background:rgba(56,189,248,.12);
+filter:blur(90px);
+top:-100px;
+right:-100px;
+}
+
+.preview-card h3{
+font-size:26px;
+margin-bottom:12px;
+position:relative;
+z-index:1;
+}
+
+.card-text{
+color:#94a3b8;
+line-height:1.8;
+position:relative;
+z-index:1;
+}
+
+.feature-list{
+display:flex;
+flex-direction:column;
+gap:15px;
+margin-top:25px;
+position:relative;
+z-index:1;
+}
+
+.skills{
+margin-top:25px;
+display:flex;
+flex-wrap:wrap;
+gap:10px;
+}
+
+.skill{
+padding:12px 16px;
+background:rgba(255,255,255,.06);
+border:1px solid rgba(255,255,255,.08);
+border-radius:30px;
+font-size:14px;
+}
+
+.features{
+max-width:1200px;
+margin:auto;
+padding:70px 40px;
+}
+
+.features h2{
+text-align:center;
+font-size:42px;
+margin-bottom:50px;
+}
+
+.grid{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+gap:25px;
+}
+
+.card{
+background:rgba(255,255,255,.05);
+backdrop-filter:blur(18px);
+border:1px solid rgba(255,255,255,.08);
+padding:30px;
+border-radius:20px;
+transition:.3s;
+position:relative;
+overflow:hidden;
+}
+
+.card::before{
+content:"";
+position:absolute;
+width:180px;
+height:180px;
+background:rgba(56,189,248,.06);
+filter:blur(60px);
+top:-60px;
+right:-60px;
+}
+
+.card:hover{
+transform:translateY(-8px);
+box-shadow:0 0 25px rgba(56,189,248,.15);
+}
+
+.card h3{
+font-size:22px;
+margin-bottom:10px;
+position:relative;
+z-index:1;
+}
+
+.card p{
+color:#94a3b8;
+line-height:1.6;
+position:relative;
+z-index:1;
+}
+
+.upload{
+max-width:700px;
+margin:80px auto;
+background:rgba(255,255,255,.05);
+backdrop-filter:blur(20px);
+border:1px solid rgba(255,255,255,.08);
+padding:40px;
+border-radius:24px;
+text-align:center;
+}
+
+.upload h2{
+font-size:40px;
+margin-bottom:15px;
+}
+
+.upload p{
+color:#94a3b8;
+margin-bottom:25px;
+}
+
+input[type=file]{
+width:100%;
+padding:16px;
+border-radius:12px;
+background:#0f172a;
+color:white;
+border:1px solid rgba(255,255,255,.08);
+}
+
+.upload button{
+width:100%;
+margin-top:20px;
+padding:16px;
+font-size:18px;
+border:none;
+border-radius:12px;
+background:linear-gradient(135deg,#2563eb,#38bdf8);
+color:white;
+cursor:pointer;
+transition:.3s;
+}
+
+.upload button:hover{
+transform:translateY(-3px);
+box-shadow:0 0 30px rgba(56,189,248,.4);
+}
+
+a{text-decoration:none;}
+
+@media(max-width:900px){
+.hero{
+flex-direction:column;
+text-align:center;
+}
+.hero-left h1{
+font-size:52px;
+}
+.preview-card{
+width:100%;
+max-width:500px;
+}
+}
+</style>
+</head>
+
+<body>
+
+<nav>
+<div class="logo">ResumeIQ</div>
+</nav>
+
+<section class="hero">
+
+<div class="hero-left">
+<h1>
+Elevate Your
+<span>Career Potential</span>
+</h1>
+
+<p>
+Transform your resume into a recruiter-ready profile using AI-powered ATS analysis, career intelligence and personalized improvement recommendations.
+</p>
+
+<a href="#upload-section">
+<button class="hero-btn">Analyze Resume</button>
+</a>
+</div>
+
+<div class="preview-card">
+<h3>AI Resume Intelligence</h3>
+
+<p class="card-text">
+Upload your resume and unlock ATS scoring, skill-gap analysis, career matching and actionable AI recommendations.
+</p>
+
+<div class="feature-list">
+<div class="skill">✓ ATS Compatibility Analysis</div>
+<div class="skill">✓ Skill Gap Detection</div>
+<div class="skill">✓ Career Role Matching</div>
+<div class="skill">✓ AI Improvement Suggestions</div>
+</div>
+</div>
+
+</section>
+
+<section class="features">
+<h2>Everything You Need To Build A Stronger Career</h2>
+
+<div class="grid">
+
+<div class="card">
+<h3>📊 ATS Scoring</h3>
+<p>Analyze how recruiter-friendly your resume is.</p>
+</div>
+
+<div class="card">
+<h3>🎯 Skill Matching</h3>
+<p>Match your profile against industry roles.</p>
+</div>
+
+<div class="card">
+<h3>📈 Career Prediction</h3>
+<p>Discover your strongest career opportunities.</p>
+</div>
+
+<div class="card">
+<h3>🚀 AI Insights</h3>
+<p>Get smart recommendations to improve.</p>
+</div>
+
+</div>
+</section>
+
+<section class="upload" id="upload-section">
+
+<h2>Start Your Analysis</h2>
+
+<p>Upload a PDF and receive instant analysis.</p>
+
+<form action="/upload" method="POST" enctype="multipart/form-data">
+<input type="file" name="resume" required>
+<button type="submit">Analyze Resume</button>
+</form>
+
+</section>
+
+</body>
+</html>
